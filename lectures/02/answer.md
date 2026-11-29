@@ -3,48 +3,53 @@
 ## 演習
 
 - 使ったモデル・設定（`result.json` の `config` から）：
-{
-  "config": {
-    "base_model": "Qwen/Qwen3.5-0.8B",
-    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
-    "seed": 42,
-    "num_train_epochs": 20,
-    "warmup_steps": 6,
-    "lr": 0.001,
-    "lora_r": 16,
-    "lora_alpha": 32,
-    "max_seq_len": 512,
-    "max_new_tokens": 96,
-    "gen": {
-      "do_sample": false
-    }
-  },
-  "versions": {
-    "transformers": "5.18.0",
-    "peft": "0.21.1",
-    "trl": "1.14.2",
-    "torch": "2.14.1+cu130"
-  },
-  "method": "LoRA（量子化なし）",
-  "before": {
-    "label": "before",
-    "n": 21,
-    "format_rate": 0.09523809523809523,
-    "content_rate": 0.0,
-    "both_rate": 0.0,
-    "seconds": 10.8
-  },
-  "after": {
-    "label": "after",
-    "n": 21,
-    "format_rate": 1.0,
-    "content_rate": 0.9523809523809523,
-    "both_rate": 0.9523809523809523,
-    "seconds": 22.0
-  },
-  "regressed": [],
-  "executed_training_myself": true
-}
+
+  [result.json](result.json) に、以下に記録済みの JSON の要約を抜き出して添付しました。元のノートブックを再実行した結果ではありません（`knowledge` の詳細出力は含まず、分類結果は下記に記載しています）。
+
+  ```json
+  {
+    "config": {
+      "base_model": "Qwen/Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "seed": 42,
+      "num_train_epochs": 20,
+      "warmup_steps": 6,
+      "lr": 0.001,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "max_seq_len": 512,
+      "max_new_tokens": 96,
+      "gen": {
+        "do_sample": false
+      }
+    },
+    "versions": {
+      "transformers": "5.18.0",
+      "peft": "0.21.1",
+      "trl": "1.14.2",
+      "torch": "2.14.1+cu130"
+    },
+    "method": "LoRA（量子化なし）",
+    "before": {
+      "label": "before",
+      "n": 21,
+      "format_rate": 0.09523809523809523,
+      "content_rate": 0.0,
+      "both_rate": 0.0,
+      "seconds": 10.8
+    },
+    "after": {
+      "label": "after",
+      "n": 21,
+      "format_rate": 1.0,
+      "content_rate": 0.9523809523809523,
+      "both_rate": 0.9523809523809523,
+      "seconds": 22.0
+    },
+    "regressed": [],
+    "executed_training_myself": true
+  }
+  ```
 
 - 自分で学習を実行したか（`executed_training_myself`）：はい
 
